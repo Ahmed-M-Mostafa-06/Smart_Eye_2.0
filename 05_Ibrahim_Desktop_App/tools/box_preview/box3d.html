@@ -1,0 +1,54 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"/hologram/web/three.module.js"}}</script>
+<style>html,body{margin:0;background:#1b1f27;overflow:hidden}canvas{display:block}</style></head><body>
+<canvas id="c"></canvas>
+<script type="module">
+// Pepper's Ghost box to scale (hologram_box_drawing.pdf), viewed from the viewer's position.
+// mm units: x = width (centre 0), y = up (0 = table), z = depth (0 = outside of the back panel).
+import * as THREE from 'three';
+const q = new URLSearchParams(location.search);
+const W = innerWidth, H = innerHeight;
+const r = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true });
+r.setSize(W, H); r.setClearColor(0x1b1f27);
+r.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene();
+scene.add(new THREE.AmbientLight(0xffffff, 0.35));
+const key = new THREE.DirectionalLight(0xffffff, 1.2); key.position.set(300, 500, 700); scene.add(key);
+const mdf = new THREE.MeshStandardMaterial({ color: 0x141414, roughness: 0.95 });
+const slab = (w, h, d, x, y, z, m = mdf) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y + h / 2, z + d / 2); scene.add(b); return b; };
+const T = 6, IN_H = 146;
+slab(284, T, 215, 0, 0, 0);                              // base A
+slab(T, IN_H, 215, -139, T, 0); slab(T, IN_H, 215, 139, T, 0);   // sides B
+slab(272, IN_H, T, 0, T, 0);                             // back D
+// top plate C with the 230 x 140 window starting 49 mm from the inner back face
+const yTop = T + IN_H, w0 = 6 + 49, w1 = w0 + 140;
+slab(284, T, w0, 0, yTop, 0); slab(284, T, 215 - w1, 0, yTop, w1);
+slab((284 - 230) / 2, T, 140, -(230 / 2 + (284 - 230) / 4), yTop, w0); slab((284 - 230) / 2, T, 140, 230 / 2 + (284 - 230) / 4, yTop, w0);
+// tablet frame E (2 layers, 12 mm) + tablet, screen down
+const fz0 = w0 + 70 - 97, fy = yTop + T;
+slab(284, 12, 14, 0, fy, fz0); slab(284, 12, 14, 0, fy, fz0 + 180);
+slab(14, 12, 166, -135, fy, fz0 + 14); slab(14, 12, 166, 135, fy, fz0 + 14);
+slab(247.6, 7, 157.4, 0, fy, w0 + 70 - 78.7, new THREE.MeshStandardMaterial({ color: 0x2a2d33, roughness: 0.4 }));
+// acrylic F: from A (49 from back, 143 high) to B (190, 2) — 45°
+const ax = 6 + 49, ay = T + 143, bx = 6 + 190, by = T + 2;
+const len = Math.hypot(bx - ax, ay - by);
+const acr = new THREE.Mesh(new THREE.PlaneGeometry(270, len), new THREE.MeshBasicMaterial({ color: 0x9fd8ff, transparent: true, opacity: 0.07, side: THREE.DoubleSide, depthWrite: false }));
+acr.position.set(0, (ay + by) / 2, (ax + bx) / 2); acr.rotation.x = -Math.PI / 4; scene.add(acr);
+const edge = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(270, len)), new THREE.LineBasicMaterial({ color: 0x5aa9d6, transparent: true, opacity: 0.6 }));
+edge.position.copy(acr.position); edge.rotation.copy(acr.rotation); scene.add(edge);
+// virtual image: the tablet image reflected to a vertical plane 40 mm in front of the back panel,
+// 226.8 x 136.1 mm, 5..141 mm above the base (box_geometry.py). Black = invisible (additive).
+const tex = await new THREE.TextureLoader().loadAsync(q.get('img') || '/docs/avatar_screens/25_viewer_view.png');
+tex.colorSpace = THREE.SRGBColorSpace;
+const img = new THREE.Mesh(new THREE.PlaneGeometry(226.8, 136.1), new THREE.MeshBasicMaterial({ map: tex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.92 }));
+img.position.set(0, T + 5 + 136.1 / 2, 6 + 40); scene.add(img);
+// table
+const table = new THREE.Mesh(new THREE.PlaneGeometry(1600, 1600), new THREE.MeshStandardMaterial({ color: 0x3a3f48, roughness: 1 }));
+table.rotation.x = -Math.PI / 2; table.position.set(0, -0.1, 200); scene.add(table);
+const view = q.get('view') || 'front';
+const cam = new THREE.PerspectiveCamera(view === 'front' ? 24 : 30, W / H, 10, 5000);
+if (view === 'front') { cam.position.set(0, T + 73 + 35, 215 + 480); cam.lookAt(0, T + 73, 46); }
+else { cam.position.set(330, T + 73 + 140, 215 + 420); cam.lookAt(0, T + 70, 90); }
+r.render(scene, cam);
+window.__done = true;
+</script></body></html>

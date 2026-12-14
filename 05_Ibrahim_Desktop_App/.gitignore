@@ -1,0 +1,32 @@
+# Secrets
+.env
+config/hologram_pairing.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Large / generated artifacts (do not push to normal Git)
+models/
+*.keras
+*.h5
+*.pth
+*.pt
+*.onnx
+*.tflite
+saved_model/
+sessions/
+reports_out/
+logs/
+data/
+
+# IDE
+.idea/
+.vscode/
+
+# Avatar model (MetaPerson licence) — copy it manually, see assets/avatar/README.md
+assets/avatar/*.glb
+DEPLOY_REPORT.txt

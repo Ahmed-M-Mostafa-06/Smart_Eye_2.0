@@ -1,0 +1,44 @@
+PASS original avatar.glb loaded on the tablet
+PASS 51 ARKit blendshapes detected
+PASS visemes reported honestly (0 in this model)
+PASS eye bones + head bone found
+PASS T-pose relaxed by the original poseRig
+PASS no animation clips lost (file has none)
+PASS texture memory reduced at load time
+PASS full body height ≈ 118 mm (uniform scale)
+PASS head inside the safe area
+PASS feet inside the safe area
+PASS arms inside the safe area
+PASS centred horizontally
+PASS blinking (eyelids close and open)
+PASS eye movement / gaze changes
+PASS state listening → avatar activity listening
+PASS state processing → avatar activity thinking
+PASS state error → avatar activity error
+PASS error expression visible (brows up, mouth frown)
+PASS state speaking → avatar activity speaking
+PASS state idle → avatar activity idle
+PASS en: sound routed to the tablet
+PASS en: lips move with the voice, or a voice failure is reported
+PASS en: mouth closes when speech ends
+PASS en: tablet reported start/end (or a voice warning)
+PASS ar: sound routed to the tablet
+PASS ar: lips move with the voice, or a voice failure is reported
+PASS ar: mouth closes when speech ends
+PASS ar: tablet reported start/end (or a voice warning)
+PASS en: lip-sync mechanics (NLP lipsync.js timeline)
+PASS ar: lip-sync mechanics (NLP lipsync.js timeline)
+PASS reflected tablet image matches Viewer view (IoU > 0.8)
+PASS avatar faces the viewer (its left hand is on the viewer's right)
+PASS tablet draws it mirrored for the 45° reflection
+PASS PC avatar view connected as 'assistant'
+PASS PC avatar view always shows the assistant scene
+PASS PC avatar lip-syncs silently (sound only on tablet)
+PASS H1: auto scene still works (retina)
+PASS H1: blackout fully black after the avatar
+PASS H1: calibration still works
+PASS no JavaScript errors
+
+40/40 checks passed
+
+Measured: bbox_mm={'top': 57.99, 'bottom': -60.04, 'left': -19.46, 'right': 19.81, 'height': 118.03, 'width': 39.27} head_bone_y=44.71 mirror_iou=0.874 textures={'textures': 27, 'resized': 19, 'mbBefore': 127.9, 'mbAfter': 48.2, 'policy': 'balanced'} rendered={'triangles': 74142, 'calls': 14} js_heap_mb=50.4 lips_en=voice failed -> reported as error lips_ar=moved

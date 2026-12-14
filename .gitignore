@@ -1,0 +1,27 @@
+# secrets
+.env
+**/config/hologram_pairing.json
+
+# model and data (too large for Git; see README)
+*.keras
+*.h5
+data/
+**/sessions/
+**/logs/
+
+# licensed avatar model
+**/assets/avatar/*.glb
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# IDE / OS
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store

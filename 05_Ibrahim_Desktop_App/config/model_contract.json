@@ -1,0 +1,36 @@
+{
+  "_comment": "Model Contract for SMART EYE 2.0 v4.1, confirmed by Ahmed (model owner). Values come from model_contract.json written by the training notebook (SmartEye_2.0.ipynb, Part 2).",
+  "status": "CONFIRMED",
+  "confirmed_by": "Ahmed",
+  "confirmed_on": "2026-12-07",
+  "model": {
+    "architecture": "Ensemble of 3 x EfficientNetV2-B2 (ImageNet) + GlobalAveragePooling + Dropout 0.4 + Dense 5 Softmax, outputs averaged",
+    "file_name": "smart_eye_model.keras",
+    "format": "keras",
+    "framework": "TensorFlow 2.21",
+    "version": "v4.1"
+  },
+  "input": {
+    "height": 384,
+    "width": 384,
+    "channels": 3,
+    "color_order": "RGB",
+    "normalization": "inside_model",
+    "_preprocessing": "Done by the backend (Mariam): crop the retina, resize to 384x384, CLAHE on the L channel of LAB, values 0..255. The app sends the raw image file."
+  },
+  "output": {
+    "activation": "softmax",
+    "type": "multi_class",
+    "label_order": ["N", "D", "G", "C", "M"],
+    "label_names": {
+      "N": "Normal",
+      "D": "Diabetic Retinopathy",
+      "G": "Glaucoma",
+      "C": "Cataract",
+      "M": "Pathological Myopia"
+    },
+    "thresholds": {"N": 0.538, "D": 0.538, "G": 0.538, "C": 0.538, "M": 0.538},
+    "_decision_rule": "One class per image: the class with the highest score, only if that score is >= 0.538. Softmax scores sum to 1, so at most one class can pass 0.538; if none passes, the model is uncertain and the user is told to consult an ophthalmologist. The same 0.538 for every class reproduces exactly the backend's argmax + uncertain-flag rule.",
+    "_tta": "average of 4 views: original, horizontal flip, vertical flip, both (done by the backend)"
+  }
+}

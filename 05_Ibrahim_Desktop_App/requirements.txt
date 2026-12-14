@@ -1,0 +1,41 @@
+# SMART EYE 2.0 — Ibrahim's desktop app (Assistant, Reports, Hologram)
+# Python 3.10 – 3.12 recommended (TensorFlow wheels lag behind newest Python).
+
+# GUI + 3D (Qt Quick 3D) + PDF preview + Text-to-Speech (QtTextToSpeech) + audio devices
+PySide6>=6.7
+
+# Image handling
+opencv-python>=4.9
+numpy>=1.26
+Pillow>=10.0
+
+# Gemini (official Google Gen AI SDK)
+google-genai>=1.0
+python-dotenv>=1.0
+
+# Speech-to-Text (local, offline, Arabic + English)
+faster-whisper>=1.0
+sounddevice>=0.4
+
+# PDF reports with correct Arabic shaping
+reportlab>=4.0
+arabic-reshaper>=3.0
+python-bidi>=0.4
+
+# Hologram: QR codes for pairing the tablet
+segno>=1.6
+
+# Backend integration (Mariam's API, when ready)
+requests>=2.31
+
+# Testing
+pytest>=8.0
+pytest-qt>=4.4
+# optional, for tools/hologram_e2e.py (real-browser tablet emulation)
+# playwright>=1.40   then: python -m playwright install chromium
+
+# --- Model runtime: install ONLY the one matching the model file Ahmed delivers ---
+# .keras / .h5 / SavedModel  ->  tensorflow>=2.15
+# .pth / .pt                 ->  torch torchvision
+# .onnx                      ->  onnxruntime
+# Run: python tools/inspect_project.py <folder>  to find out which one you need.

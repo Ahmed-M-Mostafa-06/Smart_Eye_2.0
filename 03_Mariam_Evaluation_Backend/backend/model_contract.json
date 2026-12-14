@@ -1,0 +1,133 @@
+{
+  "model_file": "smart_eye_model.keras",
+  "how_to_load": "tf.keras.models.load_model(path, compile=False)",
+  "backbone": "efficientnetv2b2",
+  "task": "multiclass",
+  "decision_rule": "argmax; uncertain if max score < unknown_threshold",
+  "labels_order": [
+    "N",
+    "D",
+    "G",
+    "C",
+    "M"
+  ],
+  "label_names": {
+    "N": "Normal",
+    "D": "Diabetic retinopathy",
+    "G": "Glaucoma",
+    "C": "Cataract",
+    "A": "Age-related macular degeneration",
+    "H": "Hypertensive retinopathy",
+    "M": "Pathological myopia",
+    "O": "Other abnormalities"
+  },
+  "input_shape": [
+    384,
+    384,
+    3
+  ],
+  "input_format": "RGB float32, values 0..255 — do NOT normalize outside the model",
+  "preprocessing_steps": [
+    "PIL decode + exif_transpose + RGB",
+    "crop_fundus (gray > 10 bounding box)",
+    "resize to 384x384 (tf.image.resize bilinear)",
+    "round + clip to uint8",
+    "enhancement"
+  ],
+  "enhancement": {
+    "method": "clahe",
+    "clahe_clip_limit": 2.0,
+    "clahe_tile_grid": 8,
+    "color_space": "CLAHE on L channel of LAB (OpenCV)"
+  },
+  "tta_views": [
+    "none",
+    "flip_lr",
+    "flip_ud",
+    "flip_both"
+  ],
+  "thresholds": null,
+  "unknown_threshold": 0.5383,
+  "output": "softmax scores (sum to 1)",
+  "gradcam_target_layer": "top_activation",
+  "gradcam_note": "ensemble of 3 sub-models named member_0..; for Grad-CAM use model.get_layer(\"member_0\") and its layer \"top_activation\"",
+  "ensemble_seeds": [
+    42,
+    7,
+    2024
+  ],
+  "glaucoma_sets": [
+    "ORIGA",
+    "REFUGE"
+  ],
+  "training_sources": [
+    "APTOS",
+    "ODIR",
+    "ORIGA",
+    "REFUGE"
+  ],
+  "eval_package": {
+    "cache_zip": "eval_cache.zip",
+    "manifests": [
+      "val_manifest.csv",
+      "test_manifest.csv",
+      "ood_manifest.csv"
+    ],
+    "preprocessing_check": "preprocessing_check/index.csv"
+  },
+  "validation_metrics": {
+    "n": 1570.0,
+    "accuracy": 0.879,
+    "macro_f1": 0.832,
+    "balanced_accuracy": 0.8348,
+    "cohen_kappa": 0.7797
+  },
+  "test_metrics": {
+    "n": 1533.0,
+    "accuracy": 0.8839,
+    "macro_f1": 0.8484,
+    "balanced_accuracy": 0.8545,
+    "cohen_kappa": 0.7905
+  },
+  "test_by_source": [
+    {
+      "source": "ODIR",
+      "n": 765.0,
+      "accuracy": 0.8131,
+      "macro_f1": 0.8014,
+      "balanced_accuracy": 0.8011,
+      "cohen_kappa": 0.6791
+    },
+    {
+      "source": "APTOS",
+      "n": 550.0,
+      "accuracy": 0.9782,
+      "macro_f1": 0.9791,
+      "balanced_accuracy": 0.9785,
+      "cohen_kappa": 0.9565
+    },
+    {
+      "source": "ORIGA",
+      "n": 98.0,
+      "accuracy": 0.8265,
+      "macro_f1": 0.7802,
+      "balanced_accuracy": 0.7837,
+      "cohen_kappa": 0.5604
+    },
+    {
+      "source": "REFUGE",
+      "n": 120.0,
+      "accuracy": 0.95,
+      "macro_f1": 0.8774,
+      "balanced_accuracy": 0.8611,
+      "cohen_kappa": 0.7235
+    }
+  ],
+  "unknown_disease_check": {
+    "n": 176,
+    "flagged_uncertain": 0.13636363636363635,
+    "predicted_N_and_not_flagged": 0.625
+  },
+  "tensorflow_version": "2.21.0",
+  "opencv_version": "5.1.0"
+}

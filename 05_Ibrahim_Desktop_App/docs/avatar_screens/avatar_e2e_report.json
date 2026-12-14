@@ -1,0 +1,124 @@
+{
+ "checks": {
+  "original avatar.glb loaded on the tablet": true,
+  "51 ARKit blendshapes detected": true,
+  "visemes reported honestly (0 in this model)": true,
+  "eye bones + head bone found": true,
+  "T-pose relaxed by the original poseRig": true,
+  "no animation clips lost (file has none)": true,
+  "texture memory reduced at load time": true,
+  "full body height ≈ 118 mm (uniform scale)": true,
+  "head inside the safe area": true,
+  "feet inside the safe area": true,
+  "arms inside the safe area": true,
+  "centred horizontally": true,
+  "blinking (eyelids close and open)": true,
+  "eye movement / gaze changes": true,
+  "state listening → avatar activity listening": true,
+  "state processing → avatar activity thinking": true,
+  "state error → avatar activity error": true,
+  "error expression visible (brows up, mouth frown)": true,
+  "state speaking → avatar activity speaking": true,
+  "state idle → avatar activity idle": true,
+  "en: sound routed to the tablet": true,
+  "en: lips move with the voice, or a voice failure is reported": true,
+  "en: mouth closes when speech ends": true,
+  "en: tablet reported start/end (or a voice warning)": true,
+  "ar: sound routed to the tablet": true,
+  "ar: lips move with the voice, or a voice failure is reported": true,
+  "ar: mouth closes when speech ends": true,
+  "ar: tablet reported start/end (or a voice warning)": true,
+  "en: lip-sync mechanics (NLP lipsync.js timeline)": true,
+  "ar: lip-sync mechanics (NLP lipsync.js timeline)": true,
+  "reflected tablet image matches Viewer view (IoU > 0.8)": true,
+  "avatar faces the viewer (its left hand is on the viewer's right)": true,
+  "tablet draws it mirrored for the 45° reflection": true,
+  "PC avatar view connected as 'assistant'": true,
+  "PC avatar view always shows the assistant scene": true,
+  "PC avatar lip-syncs silently (sound only on tablet)": true,
+  "H1: auto scene still works (retina)": true,
+  "H1: blackout fully black after the avatar": true,
+  "H1: calibration still works": true,
+  "no JavaScript errors": true
+ },
+ "notes": {
+  "capabilities": {
+   "kind": "glb",
+   "url": "/models/avatar.glb",
+   "facialSupport": "morph",
+   "arkitCount": 51,
+   "visemeCount": 0,
+   "vrmCount": 0,
+   "hasEyeNodes": true,
+   "hasHeadBone": true,
+   "fullBody": true,
+   "pose": "T/A pose relaxed (arms were 3°/3° below horizontal)",
+   "poseApplied": true,
+   "animationClips": [],
+   "emotionClips": [],
+   "arkitMissing": [
+    "tongueOut"
+   ],
+   "visemesMissing": 15,
+   "unknownMorphs": 0,
+   "triangles": 74142,
+   "textures": {
+    "textures": 27,
+    "resized": 19,
+    "mbBefore": 127.9,
+    "mbAfter": 48.2,
+    "policy": "balanced"
+   }
+  },
+  "load_ms_local_swiftshader": 437,
+  "bbox_mm": {
+   "top": 57.99,
+   "bottom": -60.04,
+   "left": -19.46,
+   "right": 19.81,
+   "height": 118.03,
+   "width": 39.27
+  },
+  "head_bone_y_mm": 44.71,
+  "rendered": {
+   "triangles": 74142,
+   "calls": 14
+  },
+  "blink_range": [
+   0.0,
+   1
+  ],
+  "speech_events_en": [
+   [
+    "6cd126beb6",
+    "error",
+    "synthesis-failed"
+   ]
+  ],
+  "lips_en": "voice failed -> reported as error",
+  "speech_events_ar": [
+   [
+    "dd699a0915",
+    "warning",
+    "no-arabic-voice"
+   ],
+   [
+    "dd699a0915",
+    "start",
+    ""
+   ],
+   [
+    "dd699a0915",
+    "end",
+    ""
+   ]
+  ],
+  "lips_ar": "moved",
+  "mirror_iou": 0.874,
+  "no_mirror_iou": 0.837,
+  "left_hand_x_mm": 18.2,
+  "js_heap_mb": 50.4,
+  "js_errors": []
+ },
+ "passed": true
+}

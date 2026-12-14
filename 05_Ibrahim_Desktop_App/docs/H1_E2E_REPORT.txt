@@ -1,0 +1,30 @@
+PASS page served over LAN IP
+PASS tablet paired (welcome received)
+PASS server sees one display
+PASS webgl available
+PASS start overlay hidden after tap
+PASS calibration scene shown
+PASS default mirror applied (flip_h)
+PASS tablet control updates desktop calibration
+PASS calibration saved to disk
+PASS desktop calibration reaches tablet
+PASS Done on tablet exits calibration
+PASS auto: retina after image load
+PASS auto: analysis while analyzing
+PASS auto: results when ready
+PASS results data identical to session scores
+PASS mock flag delivered
+PASS auto: assistant scene while speaking
+PASS manual scene override
+PASS blackout is fully black
+PASS identify flash visible
+PASS preview connected as preview role
+PASS preview shows same scene
+PASS viewer view has no mirror transform
+PASS previews are not counted as tablets
+PASS wrong token rejected
+PASS rejected page not counted
+PASS no JavaScript errors
+PASS tablet notices disconnection
+PASS tablet reconnects automatically
+29/29 checks passed
